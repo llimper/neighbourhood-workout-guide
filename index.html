@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fcf7f3">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ein kleiner Kiezguide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/leaflet.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/leaflet.js"></script>
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <main id="entry" class="entry">
+    <span class="stamp" aria-hidden="true">♡</span>
+    <h1>Ein kleiner Kiezguide</h1>
+    <p id="entry-message" role="status">Dein Kiezguide wird geöffnet …</p>
+    <noscript><p>Aktiviere JavaScript und öffne den ursprünglichen Link erneut.</p></noscript>
+  </main>
+  <div id="guide" hidden>
+    <header class="masthead shell">
+      <span class="wordmark"><span class="heart" aria-hidden="true">♡</span> Annas Kiezguide</span>
+      <nav aria-label="Kiezguide">
+        <button type="button" data-scroll="explore">Karte</button>
+        <button type="button" data-scroll="studios">Studios</button>
+      </nav>
+    </header>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="heart" aria-hidden="true">♡</span> Prenzlauer Berg, Berlin</p>
+          <h1 id="title"><span>Wo Anna rund um</span> <em>Luis’ neue Wohnung</em> <span>Sport machen kann</span></h1>
+          <p class="subtitle">Ein kleiner Guide für deine neuen Lieblingsworkouts 💕</p>
+          <button class="primary" type="button" data-scroll="explore">Karte entdecken</button>
+        </div>
+        <figure class="hero-image">
+          <img src="assets/cover.webp" width="1100" height="733" alt="">
+          <span class="postmark" aria-hidden="true">♡</span>
+        </figure>
+      </section>
+      <section id="explore" class="section" aria-labelledby="map-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Der Kiez</p><h2 id="map-title">Finde deinen nächsten Kurs</h2></div>
+          <button id="home-button" class="outline" type="button"><span class="heart" aria-hidden="true">♡</span> Zu Luis’ Wohnung</button>
+        </div>
+        <div class="map-panel">
+          <div class="map-top">
+            <div class="legend" aria-label="Kartenlegende">
+              <span><i class="legend-home" aria-hidden="true">♥</i> Luis’ Wohnung</span>
+              <span><i class="legend-reformer" aria-hidden="true"></i> Reformer</span>
+              <span><i class="legend-cycling" aria-hidden="true"></i> Cycling</span>
+              <span><i class="legend-mat" aria-hidden="true"></i> Hot &amp; Matte</span>
+            </div>
+            <button class="text-button" id="all-pins" type="button">Alle Pins zeigen</button>
+          </div>
+          <div id="map" class="map" aria-label="Interaktive Karte mit Luis’ Wohnung und den Studios" role="region"></div>
+          <p id="map-status" class="map-status" hidden>Die Straßenkarte ist gerade nicht verfügbar. Die Studio-Pins und Routenlinks funktionieren weiterhin.</p>
+        </div>
+      </section>
+      <section class="section picks-section" aria-labelledby="picks-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Luis’ Favoriten</p><h2 id="picks-title">Anna, das könnte dir gefallen <i aria-hidden="true">♡</i></h2></div>
+        </div>
+        <div class="picks" id="picks"></div>
+      </section>
+      <section id="studios" class="section" aria-labelledby="studio-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Auf einen Blick</p><h2 id="studio-title">Alle Studios</h2></div>
+          <p class="verification">Zuletzt geprüft am <time id="verified"></time></p>
+        </div>
+        <div class="filters">
+          <div class="filter-row" role="group" aria-label="Nach Training filtern" id="categories">
+            <button type="button" data-category="all" aria-pressed="true">Alle Studios</button>
+            <button type="button" data-category="reformer" aria-pressed="false">Reformer-Pilates</button>
+            <button type="button" data-category="cycling" aria-pressed="false">Indoor Cycling</button>
+            <button type="button" data-category="mat" aria-pressed="false">Hot &amp; Matten-Pilates</button>
+          </div>
+          <div class="filter-controls">
+            <label>Tarif
+              <select id="membership">
+                <option value="all">Alle Tarife</option>
+                <option value="Classic">Classic reicht</option>
+                <option value="Premium">Premium nötig</option>
+              </select>
+            </label>
+            <label>Sortieren
+              <select id="sort">
+                <option value="walk">Kürzester Fußweg</option>
+                <option value="bike">Kürzester Radweg</option>
+                <option value="name">Studioname</option>
+              </select>
+            </label>
+            <button class="filter-fav" id="only-saved" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span> Favoriten</button>
+          </div>
+        </div>
+        <p class="count" id="result-count" aria-live="polite"></p>
+        <div class="studio-grid" id="studio-grid"></div>
+        <p id="data-note" class="data-note"></p>
+        <p class="data-note">Die Entfernungen beziehen sich auf berechnete Fuß- und Radwege ab der Wohnung. Die Besuchslimits gelten für private Mitgliedschaften. Je nach Kurs oder Firmentarif können andere Limits gelten.</p>
+      </section>
+    </main>
+    <footer class="footer"><span>Mit Liebe von Luis ♡</span></footer>
+  </div>
+</body>
+</html>
